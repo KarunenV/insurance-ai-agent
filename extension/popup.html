@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: #0f0f11;
+    color: #e8e8f0;
+    width: 300px;
+    padding: 16px;
+  }
+  h1 {
+    font-size: 16px;
+    font-weight: 600;
+    background: linear-gradient(135deg, #7c6af7, #c084fc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 4px;
+  }
+  .subtitle { font-size: 11px; color: #6b6b80; margin-bottom: 14px; }
+
+  #status-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #18181c;
+    border: 1px solid #2a2a32;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 12px;
+    margin-bottom: 14px;
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #6b6b80; }
+  .dot.ok { background: #4ade80; }
+  .dot.err { background: #f87171; }
+
+  #fields-preview {
+    background: #18181c;
+    border: 1px solid #2a2a32;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 12px;
+    color: #6b6b80;
+    min-height: 48px;
+    margin-bottom: 14px;
+    line-height: 1.6;
+  }
+  #fields-preview .field-chip {
+    display: inline-block;
+    background: #1e1e28;
+    border: 1px solid #2a2a32;
+    border-radius: 4px;
+    padding: 2px 8px;
+    margin: 2px 3px 2px 0;
+    color: #e8e8f0;
+    font-size: 11px;
+  }
+
+  button {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: opacity .2s;
+  }
+  button:hover { opacity: .85; }
+  button:disabled { opacity: .4; cursor: not-allowed; }
+  #fill-btn { background: linear-gradient(135deg, #7c6af7, #c084fc); color: #fff; }
+  #scan-btn {
+    background: #1e1e28;
+    border: 1px solid #2a2a32;
+    color: #e8e8f0;
+    margin-bottom: 8px;
+  }
+
+  #result { font-size: 12px; color: #4ade80; margin-top: 10px; min-height: 16px; text-align: center; }
+  #result.err { color: #f87171; }
+</style>
+</head>
+<body>
+<h1>✦ PDF Agent</h1>
+<p class="subtitle">Auto-fill forms from your loaded PDFs</p>
+
+<div id="status-bar">
+  <div class="dot" id="dot"></div>
+  <span id="status-text">Connecting to desktop app…</span>
+</div>
+
+<div id="fields-preview">Scan the page to detect form fields.</div>
+
+<button id="scan-btn" onclick="scanPage()">🔍 Scan page for fields</button>
+<button id="fill-btn" onclick="fillForm()" disabled>✦ Auto-fill with PDFs</button>
+
+<div id="result"></div>
+
+<script src="popup.js"></script>
+</body>
+</html>
